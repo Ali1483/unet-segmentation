@@ -1,0 +1,1 @@
+{"size": 128, "threshold": 0.5, "liver_target": "liver", "scores": {"pedestrian": {"dice": 0.7444495558738708, "iou": 0.6177497506141663}, "liver": {"dice": 0.8956968784332275, "iou": 0.8196911811828613}}}
