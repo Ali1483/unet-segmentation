@@ -73,7 +73,7 @@ def check_image(key, image):
         return False, "No person was found in this image. This model only segments pedestrians. Please upload a street photo with people."
     score = float((ultrasound_features() @ features(image)).max())
     if score >= LIVER_MIN:
-        return True, f"The image         return True, f"This looks like an ultrasound image (similarity {score:.0%}). The app cannot confirm which organ it shows.(similarity {score:.0%})."
+        return True, f"This looks like an ultrasound image (similarity {score:.0%}). The app cannot confirm which organ it shows."
     return False, "This does not look like a liver ultrasound image. This model only segments the liver in ultrasound images."
 
 st.set_page_config(page_title="U-Net Segmentation", layout="wide")
@@ -101,8 +101,7 @@ if source == "Upload my own image":
         st.stop()
     image = Image.open(file).convert("RGB")
     if truth_file:   # any non-zero pixel counts as foreground
-        truth = np.array(Image.open(truth_file))
-        truth = (truth.max(-1) if truth.ndim == 3 else truth) > 0
+        truth = np.array(Image.open(truth_file).convert("RGB")).max(-1) > 0
 else:
     choice = st.selectbox("Sample test image", list(samples), key=f"sample_{key}")
     image = Image.open(samples[choice].replace("_mask.png", ".png")).convert("RGB")
