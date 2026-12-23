@@ -73,7 +73,7 @@ def check_image(key, image):
         return False, "No person was found in this image. This model only segments pedestrians. Please upload a street photo with people."
     score = float((ultrasound_features() @ features(image)).max())
     if score >= LIVER_MIN:
-        return True, f"The image looks like a liver ultrasound (similarity {score:.0%})."
+        return True, f"The image         return True, f"This looks like an ultrasound image (similarity {score:.0%}). The app cannot confirm which organ it shows.(similarity {score:.0%})."
     return False, "This does not look like a liver ultrasound image. This model only segments the liver in ultrasound images."
 
 st.set_page_config(page_title="U-Net Segmentation", layout="wide")
